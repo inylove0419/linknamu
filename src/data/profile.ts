@@ -11,16 +11,17 @@ export type LinkItem = {
   id: string;
   title: string;
   url: string;
+  icon?: string; // 제목 앞에 붙는 이모지
 };
 
 export const profile: Profile = {
-  name: "홍길동",
-  bio: "한 줄 소개를 여기에 적어 주세요.",
-  avatar: "/avatar-placeholder.svg",
+  name: "홍석한",
+  bio: "풀스택 개발자 | 요즘에는 AI 개발에 관심이 많아요",
+  avatar: "/profile.png",
 };
 
 export const links: LinkItem[] = [
-  { id: "github", title: "GitHub", url: "https://github.com" },
-  { id: "linkedin", title: "LinkedIn", url: "https://www.linkedin.com" },
-  { id: "blog", title: "Blog", url: "https://example.com" },
+  { id: "github", title: "깃허브", url: "https://github.com/inylove0419", icon: "💡" },
+  { id: "blog", title: "블로그", url: "https://naver.com", icon: "🟩" },
+  { id: "email", title: "이메일", url: "mailto:inylove0419@gmail.com", icon: "📬" },
 ];
