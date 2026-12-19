@@ -1,26 +1,46 @@
 @import "tailwindcss";
 
+/* 따뜻한 라이트 톤 하나로 통일합니다. (크림 배경 위에서 읽히도록 다크 모드는 두지 않음) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fff8ef;
+  --foreground: #3a2e28; /* 따뜻한 짙은 갈색: 순검정보다 부드럽게 */
+  --muted: #8a776c;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --font-sans:
+    "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic",
+    sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: light;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  word-break: keep-all; /* 한글이 단어 중간에서 끊기지 않게 */
+}
+
+/*
+ * 배경 그라데이션: 크림 → 연한 살구.
+ * 위아래 모서리에 은은한 빛 번짐을 깔아 두어야 유리 카드의 비침 효과가 살아납니다.
+ * background-attachment: fixed는 iOS Safari에서 무시되므로 고정된 가상 요소로 그립니다.
+ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(38rem 38rem at 0% -8%, rgb(255 220 180 / 0.6), transparent 62%),
+    radial-gradient(34rem 34rem at 105% 105%, rgb(255 190 165 / 0.5), transparent 62%),
+    linear-gradient(165deg, #fffaf2 0%, #fff1e3 48%, #fde2d0 100%);
 }
